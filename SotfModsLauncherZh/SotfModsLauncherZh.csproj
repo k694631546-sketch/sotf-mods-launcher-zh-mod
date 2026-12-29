@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AssemblyName>SotfModsLauncherZh</AssemblyName>
+        <RootNamespace>SotfModsLauncherZh</RootNamespace>
+        <Version>1.0.0</Version>
+        <Description>SotF Mods Launcher 启动器界面简体中文汉化 Mod</Description>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <GamePath Condition="'$(GamePath)' == ''">F:\SteamLibrary\steamapps\common\Sons Of The Forest</GamePath>
+        <ProjectAlias Condition="'$(ProjectAlias)' == ''">_Redloader</ProjectAlias>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <DebugType>none</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="zh.json" LogicalName="SotfModsLauncherZh.zh.json" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="RedLoader">
+            <HintPath>$(GamePath)\$(ProjectAlias)\net6\RedLoader.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SonsSdk">
+            <HintPath>$(GamePath)\$(ProjectAlias)\net6\SonsSdk.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="0Harmony">
+            <HintPath>$(GamePath)\$(ProjectAlias)\net6\0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <Target Name="CopyToMods" AfterTargets="Build" Condition="'$(DisableCopyToGame)' != 'true'">
+        <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(GamePath)\Mods" />
+        <Copy SourceFiles="manifest.json" DestinationFolder="$(GamePath)\Mods\$(AssemblyName)" />
+    </Target>
+
+    <Target Name="PackageReleaseZip" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(DisableReleaseZip)' != 'true'">
+        <PropertyGroup>
+            <ReleaseStageDir>$(MSBuildProjectDirectory)\obj\Release\ReleaseStage\</ReleaseStageDir>
+            <ReleaseZipDir>$(MSBuildProjectDirectory)\..\ReleaseBuild\</ReleaseZipDir>
+            <ReleaseZipFile>$(ReleaseZipDir)$(AssemblyName)-$(Version).zip</ReleaseZipFile>
+        </PropertyGroup>
+        <RemoveDir Directories="$(ReleaseStageDir)" />
+        <MakeDir Directories="$(ReleaseStageDir)Mods\$(AssemblyName)" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(ReleaseStageDir)Mods\$(AssemblyName).dll" />
+        <Copy SourceFiles="manifest.json" DestinationFiles="$(ReleaseStageDir)Mods\$(AssemblyName)\manifest.json" />
+        <MakeDir Directories="$(ReleaseZipDir)" />
+        <ZipDirectory SourceDirectory="$(ReleaseStageDir)" DestinationFile="$(ReleaseZipFile)" Overwrite="true" />
+        <RemoveDir Directories="$(ReleaseStageDir)" />
+        <Message Importance="high" Text="发布包已生成: $(ReleaseZipFile)" />
+    </Target>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "id": "SotfModsLauncherZh",
+  "name": "SotF Mods 启动器汉化",
+  "author": "hunningtuu",
+  "version": "1.0.0",
+  "description": "SotF Mods Launcher 启动器与模组管理器界面的简体中文汉化。Chinese localization for the SotF Mods Launcher UI.",
+  "gameVersion": "1.0.0",
+  "loaderVersion": "0.8.6",
+  "type": "Mod",
+  "platform": "Client",
+  "dependencies": [],
+  "url": "https://github.com/k694631546-sketch/sotf-mods-launcher-zh-mod"
+}

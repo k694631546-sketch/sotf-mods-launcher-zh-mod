@@ -1,0 +1,15 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+ReleaseBuild/
+*.user
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
